@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Spice Garden Restaurant - Authentic Indian Cuisine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<script>
+function submitContact(event) {
+    event.preventDefault();
+
+    const data = {
+        fname: document.getElementById("fname").value,
+        femail: document.getElementById("femail").value,
+        fphone: document.getElementById("fphone").value,
+        subject: document.getElementById("subject").value,
+        message: document.getElementById("message").value
+    };
+
+    fetch("http://localhost:3000/contact", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    })
+    .then(res => res.text())
+    .then(data => {
+        alert(data);
+    })
+    .catch(err => console.log(err));
+}
+</script>
+<body>
+    <!-- Header -->
+    <header>
+        <h1> Spice Garden Restaurant </h1>
+        <p>Authentic Flavors, Exceptional Experience</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <section>
+            <h2>Contact Us</h2>
+            <p>Have questions? We'd love to hear from you! Get in touch with us using any of the methods below.</p>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>Contact Information</h2>
+            <h3>Visit Us</h3>
+            <p>
+                <strong>Address:</strong><br>
+                Spice Garden Restaurant<br>
+                123 Spice Street<br>
+                San Francisco, CA 94105<br>
+                USA
+            </p>
+
+            <h3>Call Us</h3>
+            <p>
+                <strong>Phone:</strong> <a href="tel:+15551234567">(555) 123-4567</a><br>
+                <strong>Hours:</strong> Mon-Sun: 11:00 AM - 10:00 PM
+            </p>
+
+            <h3>Email Us</h3>
+            <p>
+                <strong>Email:</strong> <a href="mailto:info@spicegardenrestaurant.com">info@spicegardenrestaurant.com</a>
+            </p>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>Send us a Message</h2>
+           <form onsubmit="submitContact(event)">
+                <label for="fname">Full Name:</label>
+                <input type="text" id="fname" name="fname" required placeholder="Your full name">
+                
+                <label for="femail">Email:</label>
+                <input type="email" id="femail" name="femail" required placeholder="Your email address">
+                
+                <label for="fphone">Phone (optional):</label>
+                <input type="tel" id="fphone" name="fphone" placeholder="Your phone number">
+                
+                <label for="subject">Subject:</label>
+                <input type="text" id="subject" name="subject" required placeholder="What is your inquiry about?">
+                
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="6" required placeholder="Please tell us your message..."></textarea>
+                
+                <button type="submit">Send Message</button>
+            </form>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>Location on Map</h2>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.0170639843387!2d-122.419!3d37.7749!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80858064dd519ac1%3A0xfc8a52e13c1b6b0!2sSan%20Francisco%2C%20CA!5e0!3m2!1sen!2sus!4v1548934759658" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>Follow Us</h2>
+            <p>Connect with us on social media for updates, special offers, and food photos!</p>
+            <ul>
+                <li><a href="https://www.facebook.com/spicegardenrestaurant" target="_blank">Facebook - Spice Garden Restaurant</a></li>
+                <li><a href="https://www.instagram.com/spicegardenrestaurant" target="_blank">Instagram - @spicegardenrestaurant</a></li>
+                <li><a href="https://www.twitter.com/spicegarden_food" target="_blank">Twitter - @spicegarden_food</a></li>
+            </ul>
+        </section>
+
+        <hr>
+
+        <section>
+            <p><strong>We look forward to serving you soon!</strong></p>
+            <p><a href="index.html">← Back to Home</a></p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Spice Garden Restaurant. All rights reserved.</p>
+        <p>Email: info@spicegardenrestaurant.com</p>
+    </footer>
+</body>
+</html>
